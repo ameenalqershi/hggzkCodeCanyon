@@ -49,7 +49,7 @@ public class DiagnosticTests : IAsyncLifetime
         
         services.AddDbContext<YemenBookingDbContext>(options =>
             options.UseNpgsql(
-                "Host=localhost;Database=YemenBookingDb;Username=postgres;Password=postgres"
+                TestDatabase.ConnectionString
             ));
         
         _serviceProvider = services.BuildServiceProvider();

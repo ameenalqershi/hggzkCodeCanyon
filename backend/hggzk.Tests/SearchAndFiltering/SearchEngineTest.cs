@@ -58,11 +58,11 @@ public class SearchEngineTest : IAsyncLifetime
         var services = new ServiceCollection();
         
         services.AddDbContext<YemenBookingDbContext>(options =>
-            options.UseNpgsql("Host=localhost;Database=YemenBookingDb;Username=postgres;Password=postgres"));
+            options.UseNpgsql(TestDatabase.ConnectionString));
         
         services.AddMemoryCache();
         services.AddLogging(builder => builder.AddConsole().SetMinimumLevel(LogLevel.Debug));
-        services.AddScoped<IUnitSearchEngine, PostgresUnitSearchEngine>();
+        TestDatabase.AddSearchServices(services);
         
         _serviceProvider = services.BuildServiceProvider();
         _dbContext = _serviceProvider.GetRequiredService<YemenBookingDbContext>();

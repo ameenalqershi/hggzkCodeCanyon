@@ -18,3 +18,4 @@ appsettings.Development.json
 backend/hggzk.Api/Uploads/
 backend/hggzk.Api/Exports/
 TestResults/
+appsettings.secrets.json

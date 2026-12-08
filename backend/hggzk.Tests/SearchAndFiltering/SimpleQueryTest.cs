@@ -48,7 +48,7 @@ public class SimpleQueryTest : IAsyncLifetime
     {
         var services = new ServiceCollection();
         services.AddDbContext<YemenBookingDbContext>(options =>
-            options.UseNpgsql("Host=localhost;Database=YemenBookingDb;Username=postgres;Password=postgres"));
+            options.UseNpgsql(TestDatabase.ConnectionString));
         _serviceProvider = services.BuildServiceProvider();
         _dbContext = _serviceProvider.GetRequiredService<YemenBookingDbContext>();
         await _dbContext.Database.MigrateAsync();

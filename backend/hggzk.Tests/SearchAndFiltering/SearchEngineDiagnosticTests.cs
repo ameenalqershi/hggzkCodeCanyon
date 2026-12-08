@@ -58,7 +58,7 @@ public class SearchEngineDiagnosticTests : IAsyncLifetime
         
         services.AddDbContext<YemenBookingDbContext>(options =>
             options.UseNpgsql(
-                "Host=localhost;Database=YemenBookingDb;Username=postgres;Password=postgres"
+                TestDatabase.ConnectionString
             ));
         
         services.AddMemoryCache();
@@ -67,7 +67,7 @@ public class SearchEngineDiagnosticTests : IAsyncLifetime
             builder.AddConsole();
             builder.SetMinimumLevel(LogLevel.Debug); // تفعيل Debug logs
         });
-        services.AddScoped<IUnitSearchEngine, PostgresUnitSearchEngine>();
+        TestDatabase.AddSearchServices(services);
         
         _serviceProvider = services.BuildServiceProvider();
         _dbContext = _serviceProvider.GetRequiredService<YemenBookingDbContext>();

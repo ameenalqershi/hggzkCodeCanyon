@@ -20,7 +20,7 @@ public sealed class SocialLoginPersistenceTests : IAsyncLifetime
     {
         var services = new ServiceCollection();
         services.AddDbContext<YemenBookingDbContext>(options =>
-            options.UseNpgsql("Host=localhost;Database=YemenBookingDb;Username=postgres;Password=postgres"));
+            options.UseNpgsql(TestDatabase.ConnectionString));
 
         _serviceProvider = services.BuildServiceProvider();
         _dbContext = _serviceProvider.GetRequiredService<YemenBookingDbContext>();

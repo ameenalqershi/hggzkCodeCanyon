@@ -173,13 +173,13 @@ public class FilteringIntegrationTests : IAsyncLifetime
         // تكوين قاعدة البيانات (استخدام قاعدة البيانات الحقيقية)
         services.AddDbContext<YemenBookingDbContext>(options =>
             options.UseNpgsql(
-                "Host=localhost;Database=YemenBookingDb;Username=postgres;Password=postgres"
+                TestDatabase.ConnectionString
             ));
         
         // تكوين الخدمات المطلوبة
         services.AddMemoryCache();
         services.AddLogging(builder => builder.AddConsole().SetMinimumLevel(LogLevel.Information));
-        services.AddScoped<IUnitSearchEngine, PostgresUnitSearchEngine>();
+        TestDatabase.AddSearchServices(services);
         
         _serviceProvider = services.BuildServiceProvider();
         _dbContext = _serviceProvider.GetRequiredService<YemenBookingDbContext>();
