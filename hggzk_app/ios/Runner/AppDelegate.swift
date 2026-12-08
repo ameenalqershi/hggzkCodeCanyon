@@ -1,0 +1,39 @@
+import Flutter
+import UIKit
+import FirebaseCore
+import FirebaseMessaging
+import GoogleMaps
+import UserNotifications
+
+@main
+@objc class AppDelegate: FlutterAppDelegate {
+  override func application(
+    _ application: UIApplication,
+    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
+  ) -> Bool {
+    
+    // Configure Firebase
+    if FirebaseApp.app() == nil {
+      FirebaseApp.configure()
+      print("✅ Firebase configured")
+    }
+
+    if let key = Bundle.main.object(forInfoDictionaryKey: "GMSApiKey") as? String, !key.isEmpty {
+      GMSServices.provideAPIKey(key)
+    }
+
+    GeneratedPluginRegistrant.register(with: self)
+    print("✅ Plugins registered")
+
+    UNUserNotificationCenter.current().delegate = self
+    application.registerForRemoteNotifications()
+
+    return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+  }
+
+  override func application(_ application: UIApplication,
+                            didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+    Messaging.messaging().apnsToken = deviceToken
+    super.application(application, didRegisterForRemoteNotificationsWithDeviceToken: deviceToken)
+  }
+}
