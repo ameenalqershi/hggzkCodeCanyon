@@ -76,21 +76,14 @@ class _LanguageSettingsPageState extends State<LanguageSettingsPage>
       curve: Curves.easeOut,
     );
 
-    _slideAnimation = Tween<Offset>(
-      begin: const Offset(0, 0.03),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _slideController,
-      curve: Curves.easeOutCubic,
-    ));
+    _slideAnimation =
+        Tween<Offset>(begin: const Offset(0, 0.03), end: Offset.zero).animate(
+          CurvedAnimation(parent: _slideController, curve: Curves.easeOutCubic),
+        );
 
-    _pulseAnimation = Tween<double>(
-      begin: 0.95,
-      end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _pulseController,
-      curve: Curves.easeInOut,
-    ));
+    _pulseAnimation = Tween<double>(begin: 0.95, end: 1.0).animate(
+      CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
+    );
 
     _fadeController.forward();
     _slideController.forward();
@@ -107,31 +100,38 @@ class _LanguageSettingsPageState extends State<LanguageSettingsPage>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppTheme.darkBackground,
-      body: Stack(
-        children: [
-          // Ultra minimal gradient background
-          _buildUltraMinimalBackground(),
+    return BlocListener<SettingsBloc, SettingsState>(
+      listener: (context, state) {
+        if (state is SettingsUpdated) {
+          AppBloc.locale.setLocale(Locale(state.settings.preferredLanguage));
+        }
+      },
+      child: Scaffold(
+        backgroundColor: AppTheme.darkBackground,
+        body: Stack(
+          children: [
+            // Ultra minimal gradient background
+            _buildUltraMinimalBackground(),
 
-          // Main content
-          SafeArea(
-            child: Column(
-              children: [
-                _buildUltraMinimalHeader(),
-                Expanded(
-                  child: FadeTransition(
-                    opacity: _fadeAnimation,
-                    child: SlideTransition(
-                      position: _slideAnimation,
-                      child: _buildContent(),
+            // Main content
+            SafeArea(
+              child: Column(
+                children: [
+                  _buildUltraMinimalHeader(),
+                  Expanded(
+                    child: FadeTransition(
+                      opacity: _fadeAnimation,
+                      child: SlideTransition(
+                        position: _slideAnimation,
+                        child: _buildContent(),
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -368,9 +368,7 @@ class _LanguageSettingsPageState extends State<LanguageSettingsPage>
               child: Center(
                 child: Text(
                   language.icon,
-                  style: TextStyle(
-                    fontSize: isSelected ? 22 : 20,
-                  ),
+                  style: TextStyle(fontSize: isSelected ? 22 : 20),
                 ),
               ),
             ),
@@ -388,8 +386,9 @@ class _LanguageSettingsPageState extends State<LanguageSettingsPage>
                         language.name,
                         style: AppTextStyles.bodyMedium.copyWith(
                           fontSize: 14,
-                          fontWeight:
-                              isSelected ? FontWeight.w600 : FontWeight.w500,
+                          fontWeight: isSelected
+                              ? FontWeight.w600
+                              : FontWeight.w500,
                           color: isSelected
                               ? AppTheme.primaryBlue.withValues(alpha: 0.9)
                               : AppTheme.textWhite.withValues(alpha: 0.8),
@@ -455,11 +454,7 @@ class _LanguageSettingsPageState extends State<LanguageSettingsPage>
                 ),
               ),
               child: isSelected
-                  ? const Icon(
-                      Icons.check,
-                      color: Colors.white,
-                      size: 12,
-                    )
+                  ? const Icon(Icons.check, color: Colors.white, size: 12)
                   : null,
             ),
           ],
@@ -541,26 +536,12 @@ class _LanguageSettingsPageState extends State<LanguageSettingsPage>
     _showUltraMinimalSnackBar(languageCode);
   }
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    // Listen to SettingsBloc updates to apply locale immediately
-    context.read<SettingsBloc>().stream.listen((state) {
-      if (state is SettingsUpdated) {
-        final lang = state.settings.preferredLanguage;
-        AppBloc.locale.setLocale(Locale(lang));
-      }
-    });
-  }
-
   void _showUltraMinimalSnackBar(String languageCode) {
     HapticFeedback.mediumImpact();
 
     final overlay = Overlay.of(context);
     final overlayEntry = OverlayEntry(
-      builder: (context) => _UltraMinimalSnackBar(
-        languageCode: languageCode,
-      ),
+      builder: (context) => _UltraMinimalSnackBar(languageCode: languageCode),
     );
 
     overlay.insert(overlayEntry);
@@ -575,9 +556,7 @@ class _LanguageSettingsPageState extends State<LanguageSettingsPage>
 class _UltraMinimalSnackBar extends StatefulWidget {
   /// العربية: يخزن القيمة `languageCode`.
   final String languageCode;
-  const _UltraMinimalSnackBar({
-    required this.languageCode,
-  });
+  const _UltraMinimalSnackBar({required this.languageCode});
   @override
   State<_UltraMinimalSnackBar> createState() => _UltraMinimalSnackBarState();
 }
@@ -603,10 +582,7 @@ class _UltraMinimalSnackBarState extends State<_UltraMinimalSnackBar>
     _slideAnimation = Tween<Offset>(
       begin: const Offset(0, 1),
       end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeOutCubic,
-    ));
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
 
     _controller.forward();
 
@@ -637,10 +613,7 @@ class _UltraMinimalSnackBarState extends State<_UltraMinimalSnackBar>
           position: _slideAnimation,
           child: Center(
             child: Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 10,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               decoration: BoxDecoration(
                 color: AppTheme.darkCard.withValues(alpha: 0.9),
                 borderRadius: BorderRadius.circular(10),
@@ -724,9 +697,7 @@ class _UltraMinimalLanguage {
 class _UltraSubtleBackgroundPainter extends CustomPainter {
   /// العربية: يخزن القيمة `pulseAnimation`.
   final double pulseAnimation;
-  _UltraSubtleBackgroundPainter({
-    required this.pulseAnimation,
-  });
+  _UltraSubtleBackgroundPainter({required this.pulseAnimation});
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
@@ -734,10 +705,7 @@ class _UltraSubtleBackgroundPainter extends CustomPainter {
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 100);
 
     // Single subtle gradient orb
-    final center = Offset(
-      size.width * 0.8,
-      size.height * 0.2,
-    );
+    final center = Offset(size.width * 0.8, size.height * 0.2);
 
     paint.shader = RadialGradient(
       colors: [
@@ -750,10 +718,7 @@ class _UltraSubtleBackgroundPainter extends CustomPainter {
     canvas.drawCircle(center, 200, paint);
 
     // Second subtle orb
-    final center2 = Offset(
-      size.width * 0.2,
-      size.height * 0.7,
-    );
+    final center2 = Offset(size.width * 0.2, size.height * 0.7);
 
     paint.shader = RadialGradient(
       colors: [

@@ -181,8 +181,10 @@ class _ChatPresenceCoordinatorState extends State<_ChatPresenceCoordinator>
 /// Resolves the persisted language preference into the locale used by `MaterialApp`.
 Locale _localeFrom(SettingsState state) {
   if (state is SettingsLoaded) {
-    final code = state.settings.preferredLanguage;
-    return Locale(code);
+    return Locale(state.settings.preferredLanguage);
+  }
+  if (state is SettingsUpdated) {
+    return Locale(state.settings.preferredLanguage);
   }
   return LocaleManager.getCurrentLocale();
 }
