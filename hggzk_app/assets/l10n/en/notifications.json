@@ -66,7 +66,7 @@
   "notifications.badge.new": "New",
   "notifications.service.mainChannelName": "hggzk Notifications",
   "notifications.service.mainChannelDescription": "hggzk app notifications",
-  "notifications.service.scheduledChannelName": "hggzk Scheduled",
+  "notifications.service.scheduledChannelName": "HGGZK Scheduled",
   "notifications.service.scheduledChannelDescription": "Scheduled notifications for hggzk",
   "notifications.service.bookingTitle": "New booking update",
   "notifications.service.chatTitle": "New message",

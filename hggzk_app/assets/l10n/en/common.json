@@ -79,21 +79,5 @@
   "common.splash.tagline": "Smart booking made simple",
   "common.splash.loading": "Loading your experience...",
   "common.splash.footer": "Booking excellence starts here",
-  "support.help_support": "Help & Support",
-  "support.need_help": "Need Help?",
-  "support.support_description": "We are here to help you 24/7.",
-  "support.send_message": "Send Message",
-  "support.your_name": "Your Name",
-  "support.subject": "Subject",
-  "support.your_message": "Your Message",
-  "support.send": "Send",
-  "support.contact_info": "Contact Information",
-  "support.working_hours": "Working Hours",
-  "support.message_sent": "Message Sent!",
-  "support.support_success_message": "Thank you for contacting us.",
-  "support.name_required": "Name is required",
-  "support.email_required": "Email is required",
-  "support.subject_required": "Subject is required",
-  "support.message_required": "Message is required",
-  "support.reference": "Reference"
+  "support.help_support": "Help & Support"
 }
