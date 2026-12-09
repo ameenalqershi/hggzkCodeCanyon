@@ -11,7 +11,7 @@ Install the .NET 8 SDK specified in the root `global.json`. Prepare a PostgreSQL
 | `JwtSettings__Secret` | A unique signing secret generated with a cryptographically secure generator, for example `openssl rand -base64 48` |
 | `JwtSettings__Issuer`, `JwtSettings__Audience` | Token issuer and audience. The checked-in defaults work together. |
 
-From the repository root run `dotnet build backend/backend.sln`, then `dotnet run --project backend/hggzk.Api`. Use an empty development database on the first run. Startup initializes the schema. Demo seeding requires both the Development environment and `Demo__Seed=true`. Seeded example identities have no working default password.
+From the repository root run `dotnet build backend/backend.sln`, then `dotnet run --project backend/hggzk.Api`. Use an empty development database on the first run. Startup initializes the schema and the Admin, Owner, Staff and Client role definitions. Creating an administrator account is a separate operation. Demo seeding requires both the Development environment and `Demo__Seed=true`. Seeded example identities have no working default password.
 
 ## Flutter apps
 

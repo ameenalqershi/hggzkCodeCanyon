@@ -523,10 +523,11 @@ using (var scope = app.Services.CreateScope())
         var dbInitializer = new DatabaseInitializer(db, dbLogger);
         await dbInitializer.InitializeAsync();
 
+        var seedLogger = scope.ServiceProvider.GetRequiredService<ILogger<DataSeedingService>>();
+        var seeder = new DataSeedingService(db, seedLogger);
+        await seeder.EnsureRegistrationRolesAsync();
         if (app.Environment.IsDevelopment() && app.Configuration.GetValue<bool>("Demo:Seed"))
         {
-            var seedLogger = scope.ServiceProvider.GetRequiredService<ILogger<DataSeedingService>>();
-            var seeder = new DataSeedingService(db, seedLogger);
             await seeder.SeedAsync();
         }
         // Ensure default system notification channels exist

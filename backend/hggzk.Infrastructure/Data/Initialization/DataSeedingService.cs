@@ -40,6 +40,21 @@ namespace YemenBooking.Infrastructure.Data.Initialization
             _logger = logger;
         }
 
+        // Registration needs these roles even when demonstration data is disabled.
+        public Task EnsureRegistrationRolesAsync() =>
+            _context.Database.ExecuteSqlRawAsync("""
+                INSERT INTO "Roles" ("RoleId", "Name", "CreatedAt", "UpdatedAt", "IsActive")
+                SELECT role.id, role.name, now(), now(), true
+                FROM (VALUES
+                    ('11111111-1111-1111-1111-111111111111'::uuid, 'Admin'),
+                    ('22222222-2222-2222-2222-222222222222'::uuid, 'Owner'),
+                    ('33333333-3333-3333-3333-333333333333'::uuid, 'Staff'),
+                    ('44444444-4444-4444-4444-444444444444'::uuid, 'Client')
+                ) AS role(id, name)
+                WHERE NOT EXISTS (SELECT 1 FROM "Roles" r WHERE lower(r."Name") = lower(role.name))
+                ON CONFLICT DO NOTHING;
+                """);
+
         /// <summary>
         /// دالة SeedAsync.
         /// SeedAsync method.
@@ -62,18 +77,6 @@ namespace YemenBooking.Infrastructure.Data.Initialization
                 _context.Cities.AddRange(new CitySeeder().SeedData());
                 await _context.SaveChangesAsync();
                 _logger.LogInformation("✅ تم تهيئة المدن بنجاح");
-            }
-
-            // Roles (Admin, Owner, Staff, Client)
-            if (!await _context.Roles.AnyAsync())
-            {
-                _context.Roles.AddRange(
-                    new Role { Id = Guid.Parse("11111111-1111-1111-1111-111111111111"), Name = "Admin", CreatedAt = DateTime.UtcNow, UpdatedAt = DateTime.UtcNow, IsActive = true },
-                    new Role { Id = Guid.Parse("22222222-2222-2222-2222-222222222222"), Name = "Owner", CreatedAt = DateTime.UtcNow, UpdatedAt = DateTime.UtcNow, IsActive = true },
-                    new Role { Id = Guid.Parse("33333333-3333-3333-3333-333333333333"), Name = "Staff", CreatedAt = DateTime.UtcNow, UpdatedAt = DateTime.UtcNow, IsActive = true },
-                    new Role { Id = Guid.Parse("44444444-4444-4444-4444-444444444444"), Name = "Client", CreatedAt = DateTime.UtcNow, UpdatedAt = DateTime.UtcNow, IsActive = true }
-                );
-                await _context.SaveChangesAsync();
             }
 
             // Users
