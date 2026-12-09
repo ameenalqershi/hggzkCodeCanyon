@@ -1,5 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart' show LicenseEntryWithLineBreaks, LicenseRegistry;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hggzkportal/app/app.dart';
@@ -18,6 +19,10 @@ import 'package:hggzkportal/services/notification_service.dart';
 /// وكل ما يجب أن يكون حاضرًا قبل ظهور أول شاشة.
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(() async* {
+    final license = await rootBundle.loadString('assets/fonts/OFL.txt');
+    yield LicenseEntryWithLineBreaks(const ['Amiri'], license);
+  });
   await _bootstrapApplication();
 
   SystemChrome.setSystemUIOverlayStyle(
