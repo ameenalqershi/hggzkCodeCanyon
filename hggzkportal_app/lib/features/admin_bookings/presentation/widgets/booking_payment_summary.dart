@@ -10,6 +10,7 @@ import '../../domain/entities/booking.dart' show Booking, Money;
 import '../../domain/entities/booking_details.dart'
     show BookingDetails, Payment, Service;
 import '../../../../core/enums/payment_method_enum.dart';
+import '../../../../core/localization/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/utils/formatters.dart';
@@ -147,8 +148,9 @@ class BookingPaymentSummary extends StatelessWidget {
             ),
             child: Column(
               children: [
-                _buildHeader(isFullyPaid),
+                _buildHeader(context, isFullyPaid),
                 _buildSummary(
+                  context,
                   bookingBaseMoney,
                   servicesTotalMoney,
                   totalPriceMoney,
@@ -157,9 +159,9 @@ class BookingPaymentSummary extends StatelessWidget {
                 ),
                 if (effectiveServices.isNotEmpty)
                   _buildServicesDetails(
-                      effectiveServices, totalPriceMoney.currency),
+                      context, effectiveServices, totalPriceMoney.currency),
                 if (effectivePayments.isNotEmpty)
-                  _buildPaymentsList(effectivePayments),
+                  _buildPaymentsList(context, effectivePayments),
                 _buildFooter(context, isFullyPaid, isCancelled),
               ],
             ),
@@ -171,7 +173,7 @@ class BookingPaymentSummary extends StatelessWidget {
 
   /// يبني رأس الملخص الذي يوضح حالة السداد الحالية.
   /// Builds the summary header that explains the current payment state.
-  Widget _buildHeader(bool isFullyPaid) {
+  Widget _buildHeader(BuildContext context, bool isFullyPaid) {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -223,7 +225,7 @@ class BookingPaymentSummary extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'ملخص المدفوعات',
+                context.tr('paymentSummary.title'),
                 style: AppTextStyles.heading3.copyWith(
                   color: AppTheme.textWhite,
                 ),
@@ -238,7 +240,9 @@ class BookingPaymentSummary extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
-                  isFullyPaid ? 'مدفوع بالكامل' : 'دفعة جزئية',
+                  isFullyPaid
+                      ? context.tr('paymentSummary.paid')
+                      : context.tr('paymentSummary.partial'),
                   style: AppTextStyles.caption.copyWith(
                     color: isFullyPaid ? AppTheme.success : AppTheme.warning,
                     fontWeight: FontWeight.bold,
@@ -254,7 +258,8 @@ class BookingPaymentSummary extends StatelessWidget {
 
   /// يعرض تفاصيل الخدمات الإضافية التي دخلت في حساب الإجمالي.
   /// Shows the extra services included in the total calculation.
-  Widget _buildServicesDetails(List<Service> services, String currency) {
+  Widget _buildServicesDetails(
+      BuildContext context, List<Service> services, String currency) {
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
       child: Column(
@@ -270,7 +275,7 @@ class BookingPaymentSummary extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'الخدمات الإضافية',
+                  context.tr('paymentSummary.services'),
                   style: AppTextStyles.bodyMedium.copyWith(
                     color: AppTheme.textWhite,
                     fontWeight: FontWeight.w600,
@@ -278,7 +283,8 @@ class BookingPaymentSummary extends StatelessWidget {
                 ),
               ),
               Text(
-                '${services.length} خدمة',
+                context.tr('paymentSummary.serviceCount',
+                    params: {'count': services.length}),
                 style: AppTextStyles.caption.copyWith(
                   color: AppTheme.textMuted,
                 ),
@@ -331,13 +337,15 @@ class BookingPaymentSummary extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        'الكمية: ${service.quantity}',
+                        context.tr('paymentSummary.quantity',
+                            params: {'quantity': service.quantity}),
                         style: AppTextStyles.caption
                             .copyWith(color: AppTheme.textMuted),
                       ),
                       const SizedBox(width: 12),
                       Text(
-                        'سعر الوحدة: $unitPrice',
+                        context.tr('paymentSummary.unitPrice',
+                            params: {'price': unitPrice}),
                         style: AppTextStyles.caption
                             .copyWith(color: AppTheme.textMuted),
                       ),
@@ -365,6 +373,7 @@ class BookingPaymentSummary extends StatelessWidget {
   /// يبني صفوف الملخص المالي التي توضح الأساس والخدمات والإجمالي والمتبقي.
   /// Builds the financial summary rows for base, services, total, and remaining.
   Widget _buildSummary(
+    BuildContext context,
     Money bookingBase,
     Money servicesTotal,
     Money totalPrice,
@@ -381,28 +390,28 @@ class BookingPaymentSummary extends StatelessWidget {
       child: Column(
         children: [
           _buildSummaryRow(
-            label: 'سعر الحجز',
+            label: context.tr('paymentSummary.base'),
             value: _formatMoney(bookingBase),
             icon: CupertinoIcons.house_fill,
             color: AppTheme.textWhite,
           ),
           const SizedBox(height: 12),
           _buildSummaryRow(
-            label: 'إجمالي الخدمات',
+            label: context.tr('paymentSummary.servicesTotal'),
             value: _formatMoney(servicesTotal),
             icon: CupertinoIcons.square_stack_fill,
             color: AppTheme.primaryBlue,
           ),
           const SizedBox(height: 12),
           _buildSummaryRow(
-            label: 'المبلغ الإجمالي',
+            label: context.tr('paymentSummary.total'),
             value: _formatMoney(totalPrice),
             icon: CupertinoIcons.tag_fill,
             color: AppTheme.textWhite,
           ),
           const SizedBox(height: 12),
           _buildSummaryRow(
-            label: 'المبلغ المدفوع',
+            label: context.tr('paymentSummary.paidAmount'),
             value: _formatMoney(totalPaid),
             icon: CupertinoIcons.checkmark_circle_fill,
             color: AppTheme.success,
@@ -442,7 +451,7 @@ class BookingPaymentSummary extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    'المبلغ المتبقي',
+                    context.tr('paymentSummary.remaining'),
                     style: AppTextStyles.bodyMedium.copyWith(
                       color: AppTheme.textMuted,
                     ),
@@ -529,21 +538,21 @@ class BookingPaymentSummary extends StatelessWidget {
 
   /// يعرض قائمة الدفعات المنفذة مع حالتها ووسيلة الدفع الخاصة بها.
   /// Renders the executed payments list with status and payment method.
-  Widget _buildPaymentsList(List<Payment> payments) {
+  Widget _buildPaymentsList(BuildContext context, List<Payment> payments) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'سجل المدفوعات',
+            context.tr('paymentSummary.history'),
             style: AppTextStyles.bodyMedium.copyWith(
               color: AppTheme.textWhite,
               fontWeight: FontWeight.w600,
             ),
           ),
           const SizedBox(height: 12),
-          ...payments.map((payment) => _buildPaymentItem(payment)),
+          ...payments.map((payment) => _buildPaymentItem(context, payment)),
         ],
       ),
     );
@@ -551,7 +560,7 @@ class BookingPaymentSummary extends StatelessWidget {
 
   /// يبني بطاقة دفعة واحدة مع المبلغ والطريقة والحالة.
   /// Builds one payment card with amount, method, and status.
-  Widget _buildPaymentItem(Payment payment) {
+  Widget _buildPaymentItem(BuildContext context, Payment payment) {
     final isSuccessful = payment.status == PaymentStatus.successful;
 
     return Container(
@@ -589,7 +598,9 @@ class BookingPaymentSummary extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  payment.method.displayNameAr,
+                  Localizations.localeOf(context).languageCode == 'ar'
+                      ? payment.method.displayNameAr
+                      : payment.method.displayNameEn,
                   style: AppTextStyles.bodyMedium.copyWith(
                     color: AppTheme.textWhite,
                   ),
@@ -622,7 +633,9 @@ class BookingPaymentSummary extends StatelessWidget {
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
-                  payment.status.displayNameAr,
+                  Localizations.localeOf(context).languageCode == 'ar'
+                      ? payment.status.displayNameAr
+                      : payment.status.displayNameEn,
                   style: AppTextStyles.caption.copyWith(
                     color: isSuccessful ? AppTheme.success : AppTheme.error,
                     fontSize: 10,
@@ -727,7 +740,7 @@ class BookingPaymentSummary extends StatelessWidget {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content:
-                                const Text('حدث خطأ في تحميل بيانات الحجز'),
+                                Text(context.tr('paymentSummary.loadError')),
                             backgroundColor: AppTheme.error,
                           ),
                         );
@@ -745,7 +758,7 @@ class BookingPaymentSummary extends StatelessWidget {
                           ),
                           const SizedBox(width: 8),
                           Text(
-                            'تسجيل دفعة',
+                            context.tr('paymentSummary.record'),
                             style: AppTextStyles.buttonMedium.copyWith(
                               color: Colors.white,
                             ),
@@ -785,7 +798,7 @@ class BookingPaymentSummary extends StatelessWidget {
                         ),
                         const SizedBox(width: 8),
                         Text(
-                          'عرض الفاتورة',
+                          context.tr('paymentSummary.invoice'),
                           style: AppTextStyles.buttonMedium.copyWith(
                             color: AppTheme.textMuted,
                           ),
