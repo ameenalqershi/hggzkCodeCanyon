@@ -3,6 +3,7 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:hggzk/core/utils/timezone_helper.dart';
 import 'package:hggzk/core/localization/app_localizations.dart';
 import '../constants/api_constants.dart';
+import '../localization/locale_manager.dart';
 import 'api_interceptors.dart';
 import 'api_exceptions.dart';
 
@@ -52,7 +53,7 @@ class ApiClient {
       sendTimeout: ApiConstants.sendTimeout,
       headers: {
         ApiConstants.contentType: ApiConstants.applicationJson,
-        ApiConstants.acceptLanguage: 'ar',
+        ApiConstants.acceptLanguage: LocaleManager.getCurrentLocale().languageCode,
       },
     );
 

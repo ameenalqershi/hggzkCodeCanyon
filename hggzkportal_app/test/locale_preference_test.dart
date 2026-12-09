@@ -23,6 +23,7 @@ void main() {
   test('restores Arabic from a previous installation', () async {
     await configure({'preferred_language': 'ar'});
     expect((await LocaleManager.getInitialLocale()).languageCode, 'ar');
+    expect(LocaleManager.getCurrentLocale().languageCode, 'ar');
   });
 
   test(
@@ -32,6 +33,7 @@ void main() {
       expect((await LocaleManager.getInitialLocale()).languageCode, 'en');
       await LocaleManager.setLocale(const Locale('ar'));
       expect((await LocaleManager.getInitialLocale()).languageCode, 'ar');
+    expect(LocaleManager.getCurrentLocale().languageCode, 'ar');
       await LocaleManager.setLocale(const Locale('en'));
       expect((await LocaleManager.getInitialLocale()).languageCode, 'en');
     },

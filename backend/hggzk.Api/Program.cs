@@ -142,7 +142,7 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
         new CultureInfo("en")
     };
 
-    options.DefaultRequestCulture = new RequestCulture("ar");
+    options.DefaultRequestCulture = new RequestCulture("en");
     options.SupportedCultures = supportedCultures;
     options.SupportedUICultures = supportedCultures;
     options.ApplyCurrentCultureToResponseHeaders = true;
@@ -157,8 +157,7 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
                 return Task.FromResult<ProviderCultureResult?>(null);
             }
 
-            var normalized = header.StartsWith("en", StringComparison.OrdinalIgnoreCase) ? "en" : "ar";
-            return Task.FromResult<ProviderCultureResult?>(new ProviderCultureResult(normalized));
+            return Task.FromResult<ProviderCultureResult?>(new ProviderCultureResult(header.Trim()));
         })
     };
 });

@@ -28,15 +28,7 @@ class LocaleManager {
 
   /// يفضّل اللغة المحفوظة، ثم الإنجليزية عند غيابه.
   /// Prefers the saved language, then English.
-  static Future<Locale> getInitialLocale() async {
-    final prefs = sl<SharedPreferences>();
-    final savedLocale = ['preferred_language', StorageConstants.language, 'app_language']
-        .map(prefs.getString)
-        .whereType<String>()
-        .firstWhere(supportedLocalesShort.contains, orElse: () => 'en');
-
-    return Locale(savedLocale);
-  }
+  static Future<Locale> getInitialLocale() async => getCurrentLocale();
 
   /// يحفظ رمز اللغة فقط لأن هذا المستوى لا يميّز بين النسخ الإقليمية.
   /// Stores only the language code because this layer does not distinguish regional variants.
@@ -52,6 +44,13 @@ class LocaleManager {
     if (context != null) {
       return Localizations.localeOf(context);
     }
-    return defaultLocale;
+    if (!sl.isRegistered<SharedPreferences>()) return defaultLocale;
+    final prefs = sl<SharedPreferences>();
+    final savedLocale = ['preferred_language', StorageConstants.language, 'app_language']
+        .map(prefs.getString)
+        .whereType<String>()
+        .firstWhere(supportedLocalesShort.contains, orElse: () => 'en');
+
+    return Locale(savedLocale);
   }
 }

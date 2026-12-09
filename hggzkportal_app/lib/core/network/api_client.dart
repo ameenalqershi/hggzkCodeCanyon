@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import '../constants/api_constants.dart';
+import '../localization/locale_manager.dart';
 import 'api_interceptors.dart';
 import 'api_exceptions.dart';
 
@@ -52,7 +53,7 @@ class ApiClient {
       listFormat: ListFormat.multi,
       contentType: ApiConstants.applicationJson,
       headers: {
-        ApiConstants.acceptLanguage: 'ar',
+        ApiConstants.acceptLanguage: LocaleManager.getCurrentLocale().languageCode,
       },
     );
 
