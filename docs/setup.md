@@ -25,7 +25,7 @@ Pass the device-reachable API root, for example `flutter run --dart-define=BASE_
 | Google Places in the portal | Pass `--dart-define=GOOGLE_PLACES_API_KEY=…` to the portal build. |
 | Social sign-in | Supply the applicable Dart defines from each app's `lib/core/constants/app_constants.dart`. Match the OAuth clients, URL schemes, Facebook Android strings, Apple callback and API provider configuration to the buyer's accounts. Set iOS build settings GOOGLE_IOS_CLIENT_ID, GOOGLE_REVERSED_CLIENT_ID, FACEBOOK_APP_ID and FACEBOOK_CLIENT_TOKEN as applicable. |
 | Store signing | Create the buyer's own Android keystore and Apple certificates/profiles. Configure release signing and verify the signing identity before distribution. |
-| Wallets | Locate Jwali, SabaCash and Flosk under `backend/hggzk.Infrastructure/Services/Wallets/`. Confirm onboarding, currency, sandbox credentials, status and refund support with each provider. The existing [flow reference](../backend/docs/payments/Documentation/WalletFlows.md) covers Jwali and SabaCash. The general gateway's verification and refund operations are incomplete. |
+| Wallets | Follow the [buyer wallet guide](wallets.md) for provider settings, currencies and sandbox acceptance. Locate Jwali, SabaCash and Flosk under `backend/hggzk.Infrastructure/Services/Wallets/`. Confirm onboarding, currency, sandbox credentials, status and refund support with each provider. The existing [flow reference](../backend/docs/payments/Documentation/WalletFlows.md) covers Jwali and SabaCash. The general gateway's verification and refund operations are incomplete. |
 
 ## تعليمات المشتري
 
