@@ -134,6 +134,13 @@ class Formatters {
     // Remove any non-digit characters
     final cleaned = phoneNumber.replaceAll(RegExp(r'[^\d]'), '');
 
+    final international = RegExp(r'^(?:00)?967(7[0-9]{2})([0-9]{3})([0-9]{3})$')
+        .firstMatch(cleaned);
+    if (international != null) {
+      return '+967 ${international[1]} ${international[2]} ${international[3]}';
+    }
+    if (phoneNumber.trimLeft().startsWith('+')) return phoneNumber;
+
     // Yemen number: 9 digits starting with 7
     if (cleaned.startsWith('7') && cleaned.length == 9) {
       // Format: 7XX XXX XXX
